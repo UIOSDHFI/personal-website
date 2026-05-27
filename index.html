@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="高睿礽面向宁波美鹰家居集团管培生的个人简历网站。" />
+  <title>高睿礽 | 跨境电商经营分析型管培生候选人</title>
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --c-primary: #1e293b;
+      --c-accent: #d4915e;
+      --c-bg: #faf7f2;
+      --c-card: #ffffff;
+      --c-green: #6b8f7b;
+      --c-text: #2d3142;
+      --c-muted: #6b7280;
+      --c-border: #e8e3dc;
+      --c-surface: #f3efe9;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(30,41,59,.06), 0 1px 2px rgba(30,41,59,.04);
+      --shadow-md: 0 4px 14px rgba(30,41,59,.09), 0 2px 6px rgba(30,41,59,.04);
+      --shadow-lg: 0 12px 32px rgba(30,41,59,.10), 0 4px 8px rgba(30,41,59,.04);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-mono: ui-monospace, "Cascadia Code", "SF Mono", monospace;
+      --gutter: 24px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      color: var(--c-text);
+      background: var(--c-bg);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: rgba(212,145,94,.25); color: var(--c-primary); }
+
+    /* ── Progress Bar ── */
+    .progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      z-index: 1001; background: transparent;
+    }
+    .progress span {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--c-accent), #e8b88a);
+      transition: width .15s linear;
+    }
+
+    /* ══════════════════════════════════════
+       TOP NAV (iPad primary, mobile fallback)
+       ══════════════════════════════════════ */
+    .top-nav {
+      position: fixed;
+      top: 3px; /* below progress bar */
+      left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      background: rgba(250,247,242,.88);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--c-border);
+      height: 52px;
+      padding: 0 var(--gutter);
+      transition: background .3s, box-shadow .3s;
+    }
+    .top-nav.scrolled {
+      background: rgba(250,247,242,.96);
+      box-shadow: 0 1px 8px rgba(30,41,59,.06);
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 960px;
+      width: 100%;
+    }
+    .top-nav .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--c-primary);
+      margin-right: auto;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .top-nav .brand span {
+      color: var(--c-accent);
+    }
+    .top-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--c-muted);
+      border-radius: 8px;
+      transition: all .25s var(--ease-out);
+      white-space: nowrap;
+      min-height: 36px;
+    }
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: var(--c-accent);
+      background: rgba(212,145,94,.08);
+    }
+    .top-nav a.active {
+      color: var(--c-accent);
+      font-weight: 600;
+      background: rgba(212,145,94,.1);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 80px var(--gutter) 60px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(30,41,59,.26), rgba(30,41,59,.82)),
+        url("./assets/hero-crossborder-home.png") center bottom / cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 80%, rgba(212,145,94,.14), transparent),
+        radial-gradient(ellipse 50% 50% at 85% 20%, rgba(107,143,123,.10), transparent);
+      z-index: 1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 14px;
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid rgba(212,145,94,.35);
+      border-radius: 5px;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 72px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      letter-spacing: -.025em;
+    }
+    .hero-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-title span {
+      display: block;
+      font-size: clamp(20px, 3.5vw, 28px);
+      font-weight: 600;
+      color: rgba(255,255,255,.88);
+      line-height: 1.35;
+    }
+    .hero-copy {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .hero-copy span {
+      font-size: clamp(15px, 2vw, 17px);
+      color: rgba(255,255,255,.55);
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      transition: all .25s var(--ease-out);
+      backdrop-filter: blur(4px);
+      min-height: 44px;
+    }
+    .hero-actions a:hover,
+    .hero-actions a:focus-visible {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.4);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* ── Metric Strip ── */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 32px var(--gutter);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .metric-strip article {
+      background: var(--c-card);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--c-border);
+      transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    }
+    .metric-strip article:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .metric-strip strong {
+      display: block;
+      font-size: 36px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--c-primary);
+      line-height: 1.1;
+    }
+    .metric-strip span {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--c-muted);
+      line-height: 1.45;
+    }
+
+    /* ── Section Base ── */
+    .section {
+      padding: 56px var(--gutter) 40px;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section + .section { padding-top: 0; }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--c-primary);
+      margin-bottom: 28px;
+    }
+
+    /* ── Education ── */
+    .education-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .education-list article {
+      background: var(--c-card);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--c-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .education-list article::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--c-accent);
+      border-radius: 0 2px 2px 0;
+    }
+    .education-list time {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--c-accent);
+      background: rgba(212,145,94,.1);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .education-list h3 {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .education-list p {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+
+    /* ── Fit Cards ── */
+    .lead {
+      font-size: 16px;
+      color: var(--c-muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+      padding-left: 18px;
+      border-left: 3px solid var(--c-green);
+    }
+    .fit-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .fit-card {
+      background: var(--c-card);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--c-border);
+      display: flex;
+      gap: 18px;
+      transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    }
+    .fit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .fit-card > span {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--c-accent);
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212,145,94,.1);
+      border-radius: 10px;
+    }
+    .fit-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .fit-card p {
+      font-size: 14px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+
+    /* ── Positioning Statement ── */
+    .statement {
+      background: var(--c-primary);
+      border-radius: 12px;
+      padding: 36px 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .statement::before {
+      content: "";
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(212,145,94,.1);
+    }
+    .statement::after {
+      content: "";
+      position: absolute;
+      bottom: -30px; left: 20%;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(107,143,123,.08);
+    }
+    .statement p {
+      font-size: clamp(17px, 2.2vw, 20px);
+      font-weight: 500;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+    .statement mark {
+      background: none;
+      color: var(--c-accent);
+      font-weight: 700;
+      border-bottom: 2px solid var(--c-accent);
+      padding-bottom: 2px;
+    }
+
+    /* ── Case Cards ── */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .case-card {
+      background: var(--c-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--c-border);
+      transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    }
+    .case-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .case-top p {
+      font-size: 13px;
+      color: var(--c-muted);
+    }
+    .case-top strong {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-green);
+      background: rgba(107,143,123,.1);
+      padding: 5px 12px;
+      border-radius: 5px;
+    }
+    .case-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .case-card > p {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+    details { margin-top: 14px; }
+    summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--c-accent);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      user-select: none;
+      min-height: 44px;
+    }
+    summary::before {
+      content: "";
+      display: inline-block;
+      width: 22px; height: 22px;
+      border: 1.5px solid var(--c-accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background .2s;
+    }
+    summary::after {
+      content: "+";
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--c-accent);
+      width: 22px;
+      text-align: center;
+      line-height: 22px;
+      margin-left: -30px;
+      transition: transform .3s var(--ease-out);
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details[open] summary::before { background: var(--c-accent); }
+    details[open] summary::after { color: #fff; }
+    summary::-webkit-details-marker { display: none; }
+    .detail-body {
+      padding: 14px 0 6px 28px;
+      border-left: 2px solid var(--c-border);
+      margin-left: 10px;
+    }
+    .detail-body p {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+    .detail-body p:last-child { margin-bottom: 0; }
+
+    /* ── Internships Timeline ── */
+    .timeline-list {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--c-border);
+    }
+    .timeline-list article {
+      position: relative;
+      padding: 0 0 28px 24px;
+    }
+    .timeline-list article:last-child { padding-bottom: 0; }
+    .timeline-list article::before {
+      content: "";
+      position: absolute;
+      left: -24px; top: 8px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--c-card);
+      border: 2px solid var(--c-accent);
+    }
+    .timeline-list time {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--c-accent);
+      margin-bottom: 4px;
+    }
+    .timeline-list h3 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .timeline-list p {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+
+    /* ── 90-Day Plan ── */
+    .plan-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      position: relative;
+    }
+    .plan-list article {
+      background: var(--c-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--c-border);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    }
+    .plan-list article:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .plan-list article::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      border-radius: 0 2px 2px 0;
+    }
+    .plan-list article:nth-child(1)::before { background: var(--c-primary); }
+    .plan-list article:nth-child(2)::before { background: var(--c-accent); }
+    .plan-list article:nth-child(3)::before { background: var(--c-green); }
+    .plan-list article > span {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-bottom: 10px;
+    }
+    .plan-list article:nth-child(1) > span { background: var(--c-primary); }
+    .plan-list article:nth-child(2) > span { background: var(--c-accent); }
+    .plan-list article:nth-child(3) > span { background: var(--c-green); }
+    .plan-list h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .plan-list p {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal:nth-child(2) { transition-delay: .08s; }
+    .reveal:nth-child(3) { transition-delay: .16s; }
+    .reveal:nth-child(4) { transition-delay: .24s; }
+
+    /* ── Bottom spacing for nav ── */
+    main { padding-top: 55px; }
+
+    /* ══════════════════════════════════════
+       iPAD BREAKPOINT (768px+)
+       Primary target: iPad Mini / Air / Pro
+       ══════════════════════════════════════ */
+    @media (min-width: 768px) {
+      :root { --gutter: 40px; }
+
+      body { font-size: 17px; }
+
+      /* Hero wider */
+      .hero {
+        min-height: 80vh;
+        padding: 80px var(--gutter) 64px;
+      }
+      .hero .eyebrow { font-size: 13px; }
+      .hero-copy span { font-size: 17px; }
+
+      /* Metrics: single row */
+      .metric-strip {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding: 40px var(--gutter);
+      }
+      .metric-strip strong { font-size: 40px; }
+      .metric-strip span { font-size: 14px; }
+
+      /* Section wider */
+      .section { padding: 64px var(--gutter) 48px; }
+      .section h2 { margin-bottom: 32px; }
+
+      /* Education: 2 col */
+      .education-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      /* Fit cards: 2 col */
+      .fit-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .fit-card { padding: 24px; }
+      .fit-card > span { width: 44px; height: 44px; font-size: 15px; }
+
+      /* Statement: bigger padding */
+      .statement { padding: 44px 40px; }
+
+      /* Cases: 2 col layout */
+      .cases-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .case-card { padding: 26px; }
+
+      /* Internship: 3 col */
+      .timeline-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding-left: 0;
+      }
+      .timeline-list::before { display: none; }
+      .timeline-list article {
+        padding: 24px;
+        background: var(--c-card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--c-border);
+      }
+      .timeline-list article::before { display: none; }
+      .timeline-list article:last-child { padding-bottom: 24px; }
+
+      /* Plan: 3 col horizontal */
+      .plan-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .plan-list article { padding: 26px; }
+
+      /* Top nav larger */
+      .top-nav { height: 58px; }
+      .top-nav a { padding: 10px 18px; font-size: 14px; }
+      .top-nav .brand { font-size: 17px; }
+
+      main { padding-top: 61px; }
+    }
+
+    /* ══════════════════════════════════════
+       iPAD PRO 12.9" (1024px+)
+       ══════════════════════════════════════ */
+    @media (min-width: 1024px) {
+      :root { --gutter: 56px; }
+
+      .hero h1 { font-size: 76px; }
+      .hero-title span { font-size: 30px; }
+
+      .metric-strip strong { font-size: 44px; }
+
+      .top-nav-inner { max-width: 960px; }
+    }
+
+    /* ══════════════════════════════════════
+       PHONE FALLBACK (< 768px)
+       Compact single-col, smaller type
+       ══════════════════════════════════════ */
+    @media (max-width: 767px) {
+      .top-nav .brand { font-size: 14px; }
+      .top-nav a { padding: 8px 10px; font-size: 12px; }
+      .top-nav a .nav-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" aria-label="页面导航">
+    <div class="top-nav-inner">
+      <div class="brand">高睿礽 <span>|</span> 美鹰管培生</div>
+      <a href="#top" data-nav="top">首页</a>
+      <a href="#education" data-nav="education">学历</a>
+      <a href="#cases" data-nav="cases">案例</a>
+      <a href="#internships" data-nav="internships">实习</a>
+      <a href="#plan" data-nav="plan">入职计划</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top" aria-label="个人介绍">
+      <div class="hero-content">
+        <p class="eyebrow">宁波美鹰家居集团管培生</p>
+        <h1>高睿礽</h1>
+        <p class="hero-title">
+          <span>跨境电商经营分析型</span>
+          <span>管培生候选人</span>
+        </p>
+        <p class="hero-copy">
+          <span>擅长把模糊问题拆成指标、链路和责任闭环。</span>
+          <span>看数据异常，找增长机会，推动落地复盘。</span>
+        </p>
+        <div class="hero-actions" aria-label="快捷入口">
+          <a href="#education">教育背景</a>
+          <a href="#cases">案例</a>
+          <a href="#internships">实习</a>
+          <a href="#plan">入职计划</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-strip reveal" aria-label="关键数字">
+      <article>
+        <strong data-count="7" data-suffix="万+">0万+</strong>
+        <span>用户标签体系覆盖</span>
+      </article>
+      <article>
+        <strong data-count="40" data-suffix="+">0+</strong>
+        <span>阻碍问题进入闭环</span>
+      </article>
+      <article>
+        <strong data-count="12" data-suffix="%">0%</strong>
+        <span>月广告收益提升</span>
+      </article>
+      <article>
+        <strong data-count="500" data-suffix="+">0+</strong>
+        <span>新增注册用户带动</span>
+      </article>
+    </section>
+
+    <section class="section education" id="education">
+      <p class="section-kicker reveal">Education</p>
+      <h2 class="reveal">教育背景</h2>
+      <div class="education-list">
+        <article class="reveal">
+          <time>2025.09 - 2026.08</time>
+          <h3>阿姆斯特丹大学 · 信息技术管理硕士</h3>
+          <p>经济与商业学院，GPA 8.7/10（前 5%）。核心课程：商业数据科学、数字化转型。</p>
+        </article>
+        <article class="reveal">
+          <time>2021.09 - 2025.06</time>
+          <h3>深圳大学 · 工商管理全英班本科</h3>
+          <p>GPA 3.83/4.5（前 15%）。核心课程：运营管理、运筹学、供应链管理、商业分析。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section intro" id="fit">
+      <p class="section-kicker reveal">Why Meiying</p>
+      <h2 class="reveal">我和这个岗位的匹配点</h2>
+      <p class="lead reveal">
+        我最能匹配美鹰的地方，是用数据分析发现经营问题，再通过沟通协调把判断变成可执行的运营动作。
+      </p>
+      <div class="fit-list">
+        <article class="fit-card reveal">
+          <span>01</span>
+          <div>
+            <h3>数据拆解能力</h3>
+            <p>能把业务现象拆到注册、留存、渠道流量、CTR、eCPM、Fill Rate 等指标，先定位问题，再判断优先级。</p>
+          </div>
+        </article>
+        <article class="fit-card reveal">
+          <span>02</span>
+          <div>
+            <h3>异常归因能力</h3>
+            <p>在中免识别"回乡证"频道连续增长异常，并结合咨询分类、时间分布和外部趋势找到背后需求。</p>
+          </div>
+        </article>
+        <article class="fit-card reveal">
+          <span>03</span>
+          <div>
+            <h3>沟通推动能力</h3>
+            <p>在 TCL 推动研发、测试、供应商共同处理发版阻碍问题，把模糊责任拆成负责人、时间点和资源需求。</p>
+          </div>
+        </article>
+        <article class="fit-card reveal">
+          <span>04</span>
+          <div>
+            <h3>策略落地能力</h3>
+            <p>不停留在分析结论，会把数据判断转化为资源调整、广告策略优化、项目日报和周会汇报。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section position">
+      <p class="section-kicker reveal">Positioning</p>
+      <h2 class="reveal">一句话定位</h2>
+      <div class="statement reveal">
+        <p>我习惯用数据发现问题，用沟通推动协同，再把判断转化为<mark>可落地的运营策略调整</mark>。</p>
+      </div>
+    </section>
+
+    <section class="section cases" id="cases">
+      <p class="section-kicker reveal">Selected Cases</p>
+      <h2 class="reveal">数据分析与沟通推动案例</h2>
+      <div class="cases-grid">
+        <article class="case-card reveal">
+          <div class="case-top">
+            <p>中国免税品集团 · 数据运营</p>
+            <strong>500+ 新注册</strong>
+          </div>
+          <h3>从渠道流量异动到内容资源调整</h3>
+          <p>监测到"回乡证"频道线下网点访问人数连续三周超过 30% 增长后，拆解咨询时间、问题类型和外部趋势，判断其与港人北上需求相关。</p>
+          <details>
+            <summary>查看动作与结果</summary>
+            <div class="detail-body">
+              <p>我将结论整理成报告并在部门周会汇报，推动广东省内游玩攻略从每周 2 篇提升到 5 篇。</p>
+              <p>资源调整落地后，相关内容带来 500+ 新注册用户，也让我更明确地理解了数据异常到经营动作的转化路径。</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="case-card reveal">
+          <div class="case-top">
+            <p>TCL · 流量变现</p>
+            <strong>+12% 月收益</strong>
+          </div>
+          <h3>用广告位诊断提升 Game Zone 变现效率</h3>
+          <p>发现主 Banner 收益占比偏低后，先排除填充率和曝光不足，再定位到 CTR 与 eCPM 双低，针对高峰和低峰时段调整策略。</p>
+          <details>
+            <summary>查看动作与结果</summary>
+            <div class="detail-body">
+              <p>高峰期提高 eCPM 底价，优先承接更高质量广告；低峰期放宽策略兜底，提高流量利用率。</p>
+              <p>这类经历对应电商中的链接诊断：不只看销量，而是拆到曝光、点击、转化、客单和利润。</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="case-card reveal">
+          <div class="case-top">
+            <p>TCL · 软件运营</p>
+            <strong>40+ 问题闭环</strong>
+          </div>
+          <h3>把发版前的阻碍问题变成责任闭环</h3>
+          <p>距离项目结束约两周时，系统仍有大量阻碍问题。我通过晨会定责、日报同步和资源协调，推动问题快速进入解决节奏。</p>
+          <details>
+            <summary>查看动作与结果</summary>
+            <div class="detail-body">
+              <p>关键动作是把模糊问题拆到具体负责人、预计修复时间和需要协调的资源，减少反复转派造成的空转。</p>
+              <p>最终推动 40+ 阻碍问题进入责任闭环，其中 20+ P0 在发版前完成解决，保障旗舰机型零延期上市。</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section internships" id="internships">
+      <p class="section-kicker reveal">Internships</p>
+      <h2 class="reveal">实习经历</h2>
+      <div class="timeline-list">
+        <article class="reveal">
+          <time>2024.11 - 2025.04</time>
+          <h3>中国免税品集团 · 数据运营实习生</h3>
+          <p>搭建用户标签体系、核心指标监控和营销数据埋点，参与海外业务数据分析。</p>
+        </article>
+        <article class="reveal">
+          <time>2024.08 - 2024.11</time>
+          <h3>TCL · 软件运营</h3>
+          <p>负责项目闭环、流量变现分析和海外市场竞品研究。</p>
+        </article>
+        <article class="reveal">
+          <time>2024.04 - 2024.06</time>
+          <h3>中国免税品集团 · 产品运营实习生</h3>
+          <p>参与 ctgo 平台 0-1 流程、页面配置、用户路径走查和上线验收。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section plan" id="plan">
+      <p class="section-kicker reveal">First 90 Days</p>
+      <h2 class="reveal">如果入职美鹰，我的 90 天打法</h2>
+      <div class="plan-list">
+        <article class="reveal">
+          <span>1-30</span>
+          <h3>先建立经营地图</h3>
+          <p>熟悉品类、平台、主推链接、库存和出货节奏，整理 SKU-链接-流量-转化-毛利的基础看板。</p>
+        </article>
+        <article class="reveal">
+          <span>31-60</span>
+          <h3>抓一个小闭环</h3>
+          <p>选择一个具体链接做诊断，拆解同行价格、主图卖点、评价痛点和转化漏斗，提出可执行优化方案。</p>
+        </article>
+        <article class="reveal">
+          <span>61-90</span>
+          <h3>沉淀可复制方法</h3>
+          <p>把单链接优化经验沉淀成周报模板、竞品监控表和复盘机制，形成能被团队复用的运营方法。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ── Progress Bar ── */
+    const progressBar = document.querySelector('.progress span');
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    /* ── Top Nav Scroll Effect ── */
+    const topNav = document.querySelector('.top-nav');
+    const updateNavBg = () => {
+      topNav.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', updateNavBg, { passive: true });
+
+    /* ── Scroll Reveal ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    /* ── Number Counter ── */
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1200;
+          const start = performance.now();
+          const step = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = `${Math.round(eased * target)}${suffix}`;
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    /* ── Top Nav Active State ── */
+    const navLinks = document.querySelectorAll('.top-nav a[data-nav]');
+    const sectionIds = ['top', 'education', 'cases', 'internships', 'plan'];
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(a => {
+            a.classList.toggle('active', a.dataset.nav === id);
+          });
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '-80px 0px -55% 0px' });
+
+    sectionIds.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+
+    /* ── Smooth details animation ── */
+    document.querySelectorAll('details').forEach(detail => {
+      const summary = detail.querySelector('summary');
+      const body = detail.querySelector('.detail-body');
+      if (!body) return;
+      summary.addEventListener('click', () => {
+        if (!detail.open) {
+          requestAnimationFrame(() => {
+            body.style.opacity = '0';
+            body.style.transform = 'translateY(-6px)';
+            requestAnimationFrame(() => {
+              body.style.transition = 'opacity .3s ease, transform .3s ease';
+              body.style.opacity = '1';
+              body.style.transform = 'translateY(0)';
+            });
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
